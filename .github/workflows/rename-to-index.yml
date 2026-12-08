@@ -1,0 +1,17 @@
+name: Rename pagina-web.html to index.html
+on:
+  workflow_dispatch:
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename file to index.html
+        run: |
+          git mv pagina-web.html index.html
+          git config user.name "ORVEspa"
+          git config user.email "Lauramarina828@gmail.com"
+          git commit -m "Rename pagina-web.html to index.html"
+          git push
